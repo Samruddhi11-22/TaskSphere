@@ -140,7 +140,7 @@ Frontend:
 This project is for educational/demo purposes. Add a license if you plan to distribute.
 
 A MERN application for basic tasks management.
-![image](https://user-images.githubusercontent.com/86913048/227101123-f8a35258-9c21-4479-86e8-055659ab75e2.png)
+![Task Manager Screenshot](screenshot.png)
 
 ## Table of Contents
 
