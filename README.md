@@ -322,4 +322,4 @@ Inside backend folder:
 ## Contact
 
 - Name: Shiva Sai Krishna A
-- Email: [Insert Email Here]
+- Email: shivasaikrishna000@gmail.com
