@@ -1,4 +1,136 @@
 # MERN Task Manager
+# MERN Task Manager
+
+A full‑stack task manager built with MongoDB, Express, React, and Node.js. Users can sign up, log in, create and manage tasks, and schedule email reminders using Agenda + Nodemailer.
+
+## Features
+- Authentication: signup, login, JWT sessions
+- Task CRUD: add, edit, delete, view
+- Reminders: schedule email notifications at a date/time
+- Agenda job queue with persistence in MongoDB
+- Theme toggle: light/dark, responsive UI
+
+## Tech Stack
+- Backend: Node.js, Express, Mongoose, Agenda, Nodemailer, JWT
+- Frontend: React 18, Redux + Thunk, React Router, Tailwind CSS
+- Database: MongoDB
+
+## Prerequisites
+- Node.js 18+ installed
+- MongoDB instance (local or Atlas)
+- Git (optional)
+- Gmail account with App Password (for SMTP), or any SMTP provider
+
+## Repository Structure
+```
+backend/
+  app.js
+  controllers/
+  models/
+  routes/
+  utils/
+frontend/
+  public/
+  src/
+  package.json
+package.json
+```
+
+## Environment Variables (Backend)
+Create `backend/.env` and set:
+```
+PORT=5000
+MONGO_URI=mongodb://localhost:27017/mern_task_manager
+JWT_SECRET=replace_with_strong_secret
+
+# SMTP (example: Gmail)
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=your_email@gmail.com
+SMTP_PASS=your_app_password
+
+# CORS / client
+CLIENT_URL=http://localhost:3000
+```
+Notes:
+- For Gmail, create an App Password and use it for `SMTP_PASS`.
+- Agenda stores jobs in MongoDB automatically.
+
+## Frontend Proxy
+`frontend/package.json` already sets:
+```
+"proxy": "http://127.0.0.1:5000"
+```
+This lets the frontend call the backend via `/api` in development.
+
+## Install & Run (Windows cmd)
+Open two terminals or run sequentially.
+
+1) Backend
+```
+cd backend
+npm install
+npm run dev
+```
+Expected output: server on `http://localhost:5000`, MongoDB connected, SMTP verified, Agenda started.
+
+2) Frontend
+```
+cd frontend
+npm install
+npm start
+```
+Open `http://localhost:3000` in your browser.
+
+## Quick Start Flow
+1. Sign up or log in.
+2. Create a task and set a reminder date/time.
+3. At the scheduled time, you’ll receive an email notification.
+
+## Useful Scripts
+Backend:
+- `npm run dev` – start server with nodemon
+
+Frontend:
+- `npm start` – start React dev server
+- `npm run build` – production build
+
+## API Base
+- All endpoints are under `/api`. Examples:
+  - `POST /api/auth/signup`
+  - `POST /api/auth/login`
+  - `GET /api/tasks`
+  - `POST /api/tasks` (includes `reminderAt` field)
+
+## Troubleshooting
+- Port in use:
+  - Backend: another process is using `5000`. Kill Node processes:
+    ```
+    taskkill /F /IM node.exe /T
+    ```
+  - Frontend: if `3000` is busy, CRA will offer another port automatically.
+- SMTP 535 (BadCredentials):
+  - Verify `SMTP_USER` and `SMTP_PASS` (Gmail App Password).
+  - Ensure less secure app access isn’t required (use App Passwords).
+- Blank screen:
+  - Hard refresh (`Ctrl+Shift+R`).
+  - Check browser console for errors.
+  - Ensure backend is running and `frontend/package.json` proxy is present.
+- Browserslist warning:
+  - Optional: update database
+    ```
+    cd frontend
+    npx browserslist@latest --update-db
+    ```
+
+## Deployment Notes
+- Set environment variables on your host.
+- Build frontend with `npm run build` and serve statically or via a host.
+- Configure SMTP and MongoDB for production.
+
+## License
+This project is for educational/demo purposes. Add a license if you plan to distribute.
 
 A MERN application for basic tasks management.
 ![image](https://user-images.githubusercontent.com/86913048/227101123-f8a35258-9c21-4479-86e8-055659ab75e2.png)
@@ -162,7 +294,7 @@ Inside backend folder:
 
 - This project
 
-  - Github Repo: https://github.com/aayush301/MERN-task-manager
+  - Github Repo: https://github.com/shivasaikrishna000-collab/TaskSphere.git
 
 - Official Docs
 
@@ -189,5 +321,5 @@ Inside backend folder:
 
 ## Contact
 
-- Email: aayush5521186@gmail.com
-- Linkedin: https://www.linkedin.com/in/aayush12/
+- Name: Shiva Sai Krishna A
+- Email: [Insert Email Here]

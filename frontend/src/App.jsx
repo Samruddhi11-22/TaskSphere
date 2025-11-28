@@ -5,11 +5,13 @@ import Task from "./pages/Task";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
+import Settings from "./pages/Settings";
+import Profile from "./pages/Profile";
 import { saveProfile } from "./redux/actions/authActions";
 import NotFound from "./pages/NotFound";
+import { initTheme } from "./utils/theme";
 
 function App() {
-
   const authState = useSelector(state => state.authReducer);
   const dispatch = useDispatch();
 
@@ -19,6 +21,9 @@ function App() {
     dispatch(saveProfile(token));
   }, [authState.isLoggedIn, dispatch]);
 
+  useEffect(() => {
+    initTheme();
+  }, []);
 
   return (
     <>
@@ -29,6 +34,8 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/tasks/add" element={authState.isLoggedIn ? <Task /> : <Navigate to="/login" state={{ redirectUrl: "/tasks/add" }} />} />
           <Route path="/tasks/:taskId" element={authState.isLoggedIn ? <Task /> : <Navigate to="/login" state={{ redirectUrl: window.location.pathname }} />} />
+          <Route path="/settings" element={authState.isLoggedIn ? <Settings /> : <Navigate to="/login" />} />
+          <Route path="/profile" element={authState.isLoggedIn ? <Profile /> : <Navigate to="/login" />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
@@ -37,3 +44,5 @@ function App() {
 }
 
 export default App;
+
+
