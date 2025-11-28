@@ -10,6 +10,13 @@ A full‑stack task manager built with MongoDB, Express, React, and Node.js. Use
 - Agenda job queue with persistence in MongoDB
 - Theme toggle: light/dark, responsive UI
 
+### Email Notification System
+This application includes a robust email reminder system powered by **Agenda** and **Nodemailer**.
+- **Scheduling**: When creating or editing a task, you can set a specific date and time for a reminder.
+- **Background Jobs**: The backend uses Agenda to schedule a job that runs at the specified time.
+- **Delivery**: At the scheduled time, Nodemailer sends an email to the user's registered email address with the task details.
+- **Persistence**: Jobs are stored in MongoDB, ensuring reminders are not lost even if the server restarts.
+
 ## Tech Stack
 - Backend: Node.js, Express, Mongoose, Agenda, Nodemailer, JWT
 - Frontend: React 18, Redux + Thunk, React Router, Tailwind CSS
