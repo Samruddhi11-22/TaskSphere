@@ -10,13 +10,6 @@ A full‑stack task manager built with MongoDB, Express, React, and Node.js. Use
 - Agenda job queue with persistence in MongoDB
 - Theme toggle: light/dark, responsive UI
 
-### Email Notification System
-This application includes a robust email reminder system powered by **Agenda** and **Nodemailer**.
-- **Scheduling**: When creating or editing a task, you can set a specific date and time for a reminder.
-- **Background Jobs**: The backend uses Agenda to schedule a job that runs at the specified time.
-- **Delivery**: At the scheduled time, Nodemailer sends an email to the user's registered email address with the task details.
-- **Persistence**: Jobs are stored in MongoDB, ensuring reminders are not lost even if the server restarts.
-
 ## Tech Stack
 - Backend: Node.js, Express, Mongoose, Agenda, Nodemailer, JWT
 - Frontend: React 18, Redux + Thunk, React Router, Tailwind CSS
@@ -140,7 +133,7 @@ Frontend:
 This project is for educational/demo purposes. Add a license if you plan to distribute.
 
 A MERN application for basic tasks management.
-![Task Manager Screenshot](screenshot.png)
+![image](https://user-images.githubusercontent.com/86913048/227101123-f8a35258-9c21-4479-86e8-055659ab75e2.png)
 
 ## Table of Contents
 
@@ -301,7 +294,7 @@ Inside backend folder:
 
 - This project
 
-  - Github Repo: https://github.com/shivasaikrishna000-collab/TaskSphere.git
+  - Github Repo: https://github.com/YOUR_USERNAME/MERN-task-manager
 
 - Official Docs
 
@@ -328,5 +321,5 @@ Inside backend folder:
 
 ## Contact
 
-- Name: Shiva Sai Krishna A
-- Email: shivasaikrishna000@gmail.com
+- Email: aayush5521186@gmail.com
+- Linkedin: https://www.linkedin.com/in/aayush12/

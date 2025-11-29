@@ -18,7 +18,7 @@
     "Task manager",
     "Full stack application"
   ],
-  "author": "Shiva Sai Krishna A",
+  "author": "YOUR_NAME_HERE",
   "license": "ISC",
   "devDependencies": {
     "concurrently": "^7.1.0"
